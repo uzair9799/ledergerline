@@ -1,0 +1,6 @@
+{
+  "name": "Ledgerline",
+  "description": "Rooted in accuracy, driven by efficiency. End-to-end taxation, GST filing, accounting, company incorporation, and corporate compliance services by Ledgerline Services Pvt Ltd in Jaipur, Rajasthan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

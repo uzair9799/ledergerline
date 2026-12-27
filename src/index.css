@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #0a0d10;
+  --color-obsidian-soft: #11161c;
+  --color-obsidian-card: #151b22;
+  --color-ivory: #f6f7f8;
+  --color-stone-surface: #eceff2;
+  --color-ink: #0e1318;
+  --color-ink-muted: #4b5563;
+  --color-crimson: #a81e35;
+  --color-crimson-bright: #c62c46;
+  --color-crimson-dark: #84172a;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-obsidian);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.animate-fade-up-delay-3 {
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+@keyframes heroDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-1.2%, -0.8%, 0) scale(1.1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+}
+
+@keyframes orbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes emblemFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes ledgerSweep {
+  0% {
+    transform: translate3d(0, -120%, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(0, 220%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes popupRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-hero-drift {
+  animation: heroDrift 22s ease-in-out infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbitSlow 32s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitReverse 24s linear infinite;
+}
+
+.animate-emblem-float {
+  animation: emblemFloat 6s ease-in-out infinite;
+}
+
+.animate-ledger-sweep {
+  animation: ledgerSweep 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-ledger-sweep-delay {
+  animation: ledgerSweep 7.5s cubic-bezier(0.4, 0, 0.2, 1) 2.4s infinite;
+}
+
+.animate-ledger-sweep-slow {
+  animation: ledgerSweep 9s cubic-bezier(0.4, 0, 0.2, 1) 4.2s infinite;
+}
+
+.animate-popup-rise {
+  animation: popupRise 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up,
+  .animate-fade-up-delay-1,
+  .animate-fade-up-delay-2,
+  .animate-fade-up-delay-3,
+  .animate-hero-drift,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-emblem-float,
+  .animate-ledger-sweep,
+  .animate-ledger-sweep-delay,
+  .animate-ledger-sweep-slow,
+  .animate-popup-rise {
+    animation: none;
+  }
+}
+
+.parallax-layer {
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
